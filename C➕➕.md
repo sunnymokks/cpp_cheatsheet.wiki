@@ -17,7 +17,8 @@ https://www.geeksforgeeks.org/copy-constructor-argument-const/
 ***
 
 # Inheritance
-friendship is not inherited
+friendship is not inherited.
+
 
 ### Object Slicing
 
@@ -30,9 +31,9 @@ if a derived class redefines base class member method then all the base class me
 
 Virtual functions allow us to create a list of base class pointers and call methods of any of the derived classes without even knowing kind of derived class object.
 
-vtable - A table of function pointers. It is maintained per class.
+vtable - A table of function pointers. It is maintained per class. Available for class having virtual function. Only virtual functions go into the virtual table.
 
-vptr - A pointer to vtable. It is maintained per object
+vptr - A pointer to vtable. It is maintained per object.
 
 Compiler adds additional code at two places to maintain and use vptr.
 1. Code in every constructor. This code sets vptr of the object being created. This code sets vptr to point to vtable of the class.
@@ -57,9 +58,10 @@ Compiler adds additional code at two places to maintain and use vptr.
 ### generic template
 template <class myType1, class myType2, class myType3> myType3 GetMax (myType1 a, myType2 b) { /* something */ };
 
-### template specialization
+### full template specialization
 template <> double GetMax<int, float, double> (int a, float b) { /* something */ };
 
+### partial template specialization(For class templates only)
 
 
 
@@ -84,3 +86,4 @@ template <> double GetMax<int, float, double> (int a, float b) { /* something */
 
 ### reinterpret_cast
 * implementation-defined type convention.
+* int <--> pointer
