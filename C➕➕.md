@@ -16,6 +16,11 @@ https://www.geeksforgeeks.org/copy-constructor-argument-const/
 
 ***
 
+# Inheritance
+Object Slicing - when a derived class object is assigned to a base class object
+
+***
+
 # Casting
 ### dynamic_cast
 * converting from pointer-to-derived to pointer-to-base, with type-safety check
