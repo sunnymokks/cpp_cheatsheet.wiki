@@ -38,6 +38,28 @@ Compiler adds additional code at two places to maintain and use vptr.
 1. Code in every constructor. This code sets vptr of the object being created. This code sets vptr to point to vtable of the class.
 2. Code with polymorphic function call (e.g. bp->show() in above code). Wherever a polymorphic call is made, compiler inserts code to first look for vptr using base class pointer or reference (In the above example, since pointed or referred object is of derived type, vptr of derived class is accessed). Once vptr is fetched, vtable of derived class can be accessed. Using vtable, address of derived derived class function show() is accessed and called.
 
+***
+
+# inline
+* It’s just a suggestion not compulsion. Compiler may or may not inline the functions you marked as inline.
+* All the member function declared and defined within class are Inline by default. So no need to define explicitly.
+* Virtual methods are not supposed to be inlinable.
+* Template methods/functions is inlined.
+* It increases locality of reference by utilizing instruction cache.
+* As mentioned above it increases the executable size, which may cause thrashing in memory. More number of page fault bringing down your program performance.
+
+(http://www.cplusplus.com/articles/2LywvCM9/)
+
+***
+
+# template
+
+### generic template
+template <class myType1, class myType2, class myType3> myType3 GetMax (myType1 a, myType2 b) { /* something */ };
+
+### template specialization
+template <> double GetMax<int, float, double> (int a, float b) { /* something */ };
+
 
 
 
