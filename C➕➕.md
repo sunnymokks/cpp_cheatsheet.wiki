@@ -8,7 +8,7 @@
 
 Ctor cannot be virtual.
 
-If we write any constructor, then compiler doesn't create the default constructor. It is not true other way, i.e., if we write a default or parameterized constructor, then compiler creates a copy constructor
+Any constructor -> No default ctor. Generate copy ctor.
 
 **Why argument to a copy constructor must be passed as a reference?**
 
