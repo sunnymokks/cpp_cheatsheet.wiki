@@ -6,6 +6,10 @@
 1. Compiler will help to generate copy ctor. It does member wise copy between objects.
 2. User defined copy constructor is needed for deep copy - to allocate separated resource.
 
+Ctor cannot be virtual.
+
+If we write any constructor, then compiler doesn't create the default constructor. It is not true other way, i.e., if we write a default or parameterized constructor, then compiler creates a copy constructor
+
 **Why argument to a copy constructor must be passed as a reference?**
 
 A copy constructor is called when an object is passed by value. Copy constructor itself is a function. So if we pass argument by value in a copy constructor, a call to copy constructor would be made to call copy constructor which becomes a non-terminating chain of calls. Therefore compiler doesn’t allow parameters to be pass by value.
@@ -18,7 +22,8 @@ https://www.geeksforgeeks.org/copy-constructor-argument-const/
 
 # Inheritance
 friendship is not inherited.
-
+Dtor shall be virtual in order to delete the correct object.
+static class function cannot be virtual
 
 ### Object Slicing
 
