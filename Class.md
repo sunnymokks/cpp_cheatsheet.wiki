@@ -1,7 +1,47 @@
-`class String
+~~~
+class String
 {
+    public:
+        // (1) default ctor 
+        //    - auto-gen by compiler only if NO other user-defined ctor
+        //    - compiler-generated ctor does not initialize class member
+        String();
+
+        // (2) parameterized ctor 
+        //    - single parameter, also act as conversion ctor
+        String(char c);            // String s = char{'d'}; [OK]
+        explicit String(int i);    // String s = int{2}; [ERROR]
+        String(const char* data);
+
+        // (3) copy ctor
+        //   - auto-gen by compiler if no user-defined copy ctor
+        //   - auto-gen copy ctor does shadow copy only      
+        // const -> data may be a temp object that must be const
+        // by-ref -> if by-value, copy ctor are called infinitely.
+        String(const String& data);   
+                                      
+        // (4) move ctor
+        String(String&& data);
+
+        // (5) dtor
+        //   - auto-gen by compiler if no user-defined dtor
+        //   - virtual to avoid wrong deallocation when delete derived class from base class pointer
+        virtual ~String();    
+        
+        // (6) assignment 
+        String& operator= (const String& data);
+
+        // (7) move assignment operator
+        String& operator= (String&& data);
+
+        size_t size() const;
+        const char* c_str() const;
+    public:
+        static int iCount;   // (8) declearation only
 }
-` 
+
+int String::iCount = 0;   // (8) definition; without this will get compilation error
+~~~ 
 ***
 
 # Ctor & Dtor
